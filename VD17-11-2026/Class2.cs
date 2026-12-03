@@ -48,7 +48,17 @@ namespace VD17_11_2026
                     else
                         return defName + seperator + id.Value.ToString();
                 case StorageType.Integer:
-                    return defName + seperator + para.AsValueString();
+                    if (para.Definition.GetDataType() == SpecTypeId.Boolean.YesNo)
+                    {
+                        if (para.AsInteger() == 0)
+                            return defName + seperator + "False";
+                        else
+                            return defName + seperator + "True";
+                    }
+                    else
+                    {
+                        return defName + seperator + para.AsInteger().ToString();
+                    }
                 case StorageType.String:
                     return defName + seperator + para.AsString();
                 default:
